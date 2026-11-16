@@ -83,7 +83,7 @@ export function VideoEmbed({
             </motion.span>
           </span>
           <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-white/90">
-            <span>Watch the launch video</span>
+            <span>{video.label ?? "Watch the video"}</span>
             {video.duration && (
               <span className="rounded-full bg-black/55 px-2 py-0.5">{video.duration}</span>
             )}

@@ -51,6 +51,8 @@ export interface Video {
   youtubeId: string;
   title: string;
   duration?: string;
+  /** Overlay text on the poster. Defaults to "Watch the video". */
+  label?: string;
   poster: Screenshot;
 }
 
@@ -723,6 +725,18 @@ export const PORTFOLIO_DATA: PortfolioData = {
       metric:
         "Zero per-node component boilerplate via universal NodeController",
       tags: ["ReactFlow", "Zustand", "Runtime registry"],
+      video: {
+        youtubeId: "Ne_6nRhfvqE",
+        title: "Vector Shift Frontend Tech Assessment | Node Abstraction - Text Node Logic - Backend Integration",
+        duration: "23:09",
+        label: "Watch the code walkthrough",
+        poster: {
+          src: "/projects/flowforge/demo-video-poster.jpg",
+          alt: "FlowForge code walkthrough: the node components and UI files open in VS Code",
+          width: 1280,
+          height: 720,
+        },
+      },
       // TODO(architecture): conservative diagram built from the described
       // mechanics below — verify/expand with the real module boundaries.
       architecture: `flowchart LR
@@ -800,6 +814,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         youtubeId: "XnhgjNQLooQ",
         title: "AgentBar: Know What Every Claude Code Session Is Doing, From Your GNOME Top Bar",
         duration: "60s",
+        label: "Watch the launch video",
         poster: {
           src: "/projects/agent-bar/launch-video-poster.jpg",
           alt: "AgentBar launch video: a 'Permission needed' banner and top-bar label for the agent-bar session",
@@ -882,6 +897,18 @@ export const PORTFOLIO_DATA: PortfolioData = {
       featured: false,
       openSource: true,
       tags: ["TypeScript", "Node.js", "DSL"],
+      video: {
+        youtubeId: "VDj2CrNHuTA",
+        title: "Build Advanced Tables in Sanity Studio - Structured Table (STL) Explained",
+        duration: "16:39",
+        label: "Watch the walkthrough",
+        poster: {
+          src: "/projects/stl/demo-video-poster.jpg",
+          alt: "STL walkthrough video: advanced tables, interactive cells and HTML attributes in Sanity",
+          width: 1280,
+          height: 720,
+        },
+      },
       fullContent: {
         overview:
           "A domain-specific language that converts STL syntax to structured JSON for programmatic table generation.",
