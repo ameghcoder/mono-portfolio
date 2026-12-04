@@ -17,7 +17,8 @@ export function GET(): Response {
     `> ${profile.role}. ${profile.headline}`,
     "",
     "## About",
-    `- [About ${profile.name}](${SITE_URL}/about): background, what I build, and my stack.`,
+    ...PORTFOLIO_DATA.about.map((para) => `- ${para}`),
+    ...profile.resumes.map((r) => `- [Resume: ${r.label}](${SITE_URL}${r.url})`),
     "",
     "## Writing",
     ...posts.map(

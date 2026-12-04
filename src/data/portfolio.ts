@@ -2,6 +2,10 @@ export interface ProjectLinks {
   live?: string;
   github?: string;
   npm?: string;
+  /** FigJam board with the system design. */
+  systemDesign?: string;
+  /** Public post about the project, e.g. a LinkedIn write-up. */
+  post?: string;
 }
 
 /** A single design decision, restructured from real overview/challenge/solution
@@ -17,19 +21,6 @@ export interface Decision {
 }
 
 export type ProjectStatus = "Live" | "Beta" | "Closed";
-
-/** Keys into the icon map in `components/ProjectGlyph.tsx` — kept as strings so
- * this file stays plain data, importable from server and client components. */
-export type ProjectIcon =
-  | "support"
-  | "video"
-  | "gallery"
-  | "workflow"
-  | "topbar"
-  | "registry"
-  | "table"
-  | "plugin"
-  | "components";
 
 /** A headline number. Real, sourced values only — no metric, no entry. */
 export interface Metric {
@@ -66,24 +57,32 @@ export interface Milestone {
   proof?: Screenshot;
 }
 
+/** Where and how a hackathon build was made. `result` states exactly how far
+ * it got, never more. */
+export interface Hackathon {
+  event: string;
+  format: "Onsite" | "Online";
+  date: string;
+  result: string;
+}
+
+/** Which homepage list a project appears in. */
+export type ProjectGroup = "work" | "hackathon" | "oss";
+
 export interface Project {
   slug: string;
   title: string;
   type: string;
   description: string;
-  icon: ProjectIcon;
-  // Homepage listing fields (present on featured projects)
-  index?: string;
-  metric?: string;
+  group: ProjectGroup;
   tags: string[];
-  featured: boolean;
-  /** The one featured project rendered as the large card above the rest. */
-  spotlight?: boolean;
-  openSource: boolean;
   /** Only set when directly observable (e.g. a live link exists) — omit rather than guess. */
   status?: ProjectStatus;
   /** Short qualifier shown next to the status, e.g. "Operated until Aug 2026". */
   statusNote?: string;
+  /** One real number shown on the homepage row, e.g. "14k+ npm downloads". */
+  stat?: string;
+  hackathon?: Hackathon;
   metrics?: Metric[];
   video?: Video;
   screenshots?: Screenshot[];
@@ -108,56 +107,53 @@ export interface Experience {
   company: string;
   role: string;
   period: string;
-  metric: string;
+  summary: string;
 }
 
-export interface Principle {
+/** A film or video, linked out to YouTube. */
+export interface CreativeVideo {
+  youtubeId: string;
   title: string;
-  body: string;
-}
-
-export interface ExpertiseArea {
-  area: string;
-  skills: string[];
+  /** Short genre line, e.g. "Korean zombie thriller". */
+  kind: string;
+  duration: string;
+  /** Only for a video whose reach is worth stating. */
+  views?: string;
+  poster: Screenshot;
 }
 
 export interface PortfolioData {
   profile: {
     name: string;
     role: string;
-    /** One-line statement shown large in the hero. */
+    /** One line under the name in the left column. */
     tagline: string;
-    /** Short stack line under the tagline. */
-    stackLine: string;
+    /** Meta description and social preview text. */
     headline: string;
-    bio: string;
-    location: string;
-    availability: string;
     email: string;
     avatar: string;
     calendarUrl: string;
-    resumeUrl: string;
+    /** One resume per role I'm applying for. */
+    resumes: { label: string; url: string }[];
     repoUrl: string;
-    /** GitHub username for the hero contribution graph. */
+    /** GitHub username for the contribution graph. */
     githubUser: string;
+    /** What I'm building right now, shown in the left column. */
+    now: { label: string; url: string };
   };
-  /** Hero stats tile — real, sourced numbers only. */
-  heroStats: Metric[];
-  /** Short capability phrases for the homepage "What I build" strip. */
-  capabilities: string[];
-  /** Homepage "How I Work" — one lead line plus a few short principles. */
-  howIWork: {
-    lead: string;
-    principles: Principle[];
-  };
-  /** Short intro paragraphs for the /about page (first one doubles as its meta description). */
-  intro: string[];
-  /** "What I build" list for the /about page. */
-  whatIBuild: string[];
-  /** Stack for the /about page, grouped like the resume's skills section. */
-  expertise: ExpertiseArea[];
+  /** Short paragraphs for the About section (first one doubles as a meta description). */
+  about: string[];
+  stack: string[];
   projects: Project[];
   experience: Experience[];
+  creative: {
+    films: {
+      event: string;
+      collaborator: { name: string; url: string };
+      videos: CreativeVideo[];
+    };
+    other: CreativeVideo[];
+  };
   socials: {
     label: string;
     url: string;
@@ -165,91 +161,44 @@ export interface PortfolioData {
   }[];
 }
 
+const SYSTEM_DESIGN_BOARD =
+  "https://www.figma.com/board/0kQEg8gXbzMvM7yi90QOJM/System-design";
+
 export const PORTFOLIO_DATA: PortfolioData = {
   profile: {
     name: "Yashraj Yadav",
-    role: "Full-Stack Engineer · AI Systems · Backend & Product Engineering",
-    tagline:
-      "I build production software end to end, from UI and system architecture to deployment.",
-    stackLine: "TypeScript · Next.js · Node.js · PostgreSQL · RAG & AI systems",
+    role: "Backend & Applied AI Engineer",
+    tagline: "I build backends and AI systems that keep working in production.",
     headline:
-      "Full-Stack Engineer building and shipping production software end to end, from UI and system architecture to deployment and maintenance. I work across TypeScript, Next.js, Node.js, PostgreSQL, and AI systems: RAG, retrieval, and automation.",
-    bio: "3+ years shipping production software. Solandra is live. PixEarn reached 2.5M+ API requests/month. STL has 14k+ npm downloads.",
-    location: "Rajasthan, India / Remote",
-    availability: "// AVAILABLE FOR PROJECTS & COLLABORATIONS",
+      "Backend and applied AI engineer with 4+ years of shipping production software. I build with TypeScript, Node.js, PostgreSQL and RAG. Solandra is live, PixEarn reached 2.5M+ API requests a month, and STL has 14k+ npm downloads.",
     email: "mintuser65@gmail.com",
     avatar: "/yrjdev.jpg",
     calendarUrl: "https://cal.com/yrjdev/lets-discuss",
-    resumeUrl: "/resume/yashraj_fs_engineer.pdf",
+    resumes: [
+      { label: "Backend", url: "/resume/yashraj-backend-engineer.pdf" },
+      { label: "Applied AI", url: "/resume/yashraj-applied-ai-engineer.pdf" },
+    ],
     repoUrl: "https://github.com/ameghcoder/mono-portfolio",
     githubUser: "ameghcoder",
+    now: { label: "Building Solandra", url: "https://solandra.io" },
   },
 
-  heroStats: [
-    { value: "3+", label: "Years shipping" },
-    { value: "2.5M+", label: "API req/mo · PixEarn" },
-    { value: "14k+", label: "npm downloads · STL" },
+  about: [
+    "I'm a backend and applied AI engineer from Rajasthan, India, with 4+ years of shipping production software. I like the parts that break at scale: retrieval, queues, billing, and Postgres at millions of rows.",
+    "Right now I'm building Solandra, an AI support tool that answers from a business's own docs. Before that I ran PixEarn solo up to 2,200+ creators and 2.5M+ API requests a month. I still work full-stack when the job needs it.",
+    "Outside of code, I make AI short films with my brother.",
   ],
 
-  capabilities: [
-    "AI-Powered SaaS",
-    "RAG & Retrieval Systems",
-    "Distributed Backends",
-    "Queue-Based Architectures",
-    "Developer Tools & CLIs",
-    "Creator Platforms",
-  ],
-
-  howIWork: {
-    lead: "I don't build features first. I design systems.",
-    principles: [
-      {
-        title: "Built to keep working",
-        body: "Clean code doesn't need babysitting. The PixEarn notification service ran for 4 months without me touching it.",
-      },
-      {
-        title: "Check before I guess",
-        body: "When a query timed out on a 6M-row table, the index wasn't the problem. The query was. I look at real numbers first, then fix.",
-      },
-      {
-        title: "Cheap to run",
-        body: "PixEarn handled 2.5M+ API requests a month on about $38 of infra. I care what my code costs to run.",
-      },
-      {
-        title: "I own the whole thing",
-        body: "UI, API, database, queues, deploy. When one person owns all of it, nothing gets lost in between.",
-      },
-    ],
-  },
-
-  intro: [
-    "I'm Yashraj, a full-stack engineer from Rajasthan, India. I've been shipping production software for 3+ years, and I like owning all of it, from the UI down to the database and the deploy.",
-    "I ran PixEarn solo until it had 2,200+ creators and 2.5M+ API requests a month. Now I'm building Solandra, an AI support tool that answers from your own docs. On the side I ship open source, and STL is at 14k+ npm downloads.",
-  ],
-
-  whatIBuild: [
-    "AI products that answer from real data (RAG, retrieval)",
-    "Backends with queues and background jobs",
-    "PostgreSQL that holds up at millions of rows",
-    "Developer tools: CLIs, npm packages, extensions",
-    "Full-stack SaaS, from UI to deploy",
-  ],
-
-  expertise: [
-    { area: "Languages", skills: ["TypeScript", "JavaScript", "Python", "SQL"] },
-    { area: "Frontend", skills: ["React", "Next.js", "Tailwind CSS", "shadcn/ui"] },
-    {
-      area: "Backend",
-      skills: ["Node.js", "Express", "PostgreSQL", "Redis", "pg-boss", "REST APIs"],
-    },
-    {
-      area: "AI",
-      skills: ["RAG", "LLM integration", "Qdrant", "Vector search", "Prompt engineering"],
-    },
-    {
-      area: "Infra",
-      skills: ["Docker", "Linux", "Railway", "Vercel", "Supabase", "AWS S3", "GitHub Actions"],
-    },
+  stack: [
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "Redis",
+    "Python",
+    "Qdrant",
+    "RAG",
+    "Next.js",
+    "Docker",
   ],
 
   projects: [
@@ -259,12 +208,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "AI Customer Support & Knowledge Intelligence",
       description:
         "An AI customer support platform that answers website visitors from a business's own site and docs, shows the source pages behind each answer, and turns the questions it couldn't answer into a review list for the team.",
-      icon: "support",
-      featured: true,
-      spotlight: true,
-      openSource: false,
-      index: "01",
-      metric: "Hybrid retrieval: Qdrant vector search + PostgreSQL full-text",
+      group: "work",
       tags: ["Qdrant", "PostgreSQL", "Hybrid retrieval", "Next.js"],
       status: "Live",
       // TODO(architecture): conservative diagram built from the components
@@ -351,11 +295,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "AI Content Automation Platform",
       description:
         "An AI content automation platform that turned YouTube transcripts into structured, platform-ready content through a multi-LLM pipeline (GPT, Claude, Gemini) running on background job queues.",
-      icon: "video",
-      featured: true,
-      openSource: false,
-      index: "02",
-      metric: "~85% fewer tokens per LLM call via schema-based context compression",
+      group: "work",
+      stat: "~85% fewer tokens per LLM call",
       tags: ["pg-boss", "Multi-LLM", "Next.js 15"],
       status: "Closed",
       // TODO(architecture): source is the real production diagram, kept in
@@ -507,7 +448,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
           "Real-time progress tracking via Supabase Realtime/SSE",
           "97+ Lighthouse score across the multi-service deployment",
         ],
-        links: {},
+        links: {
+          systemDesign: SYSTEM_DESIGN_BOARD,
+        },
       },
     },
     {
@@ -516,11 +459,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "Creator Marketplace",
       description:
         "A creator marketplace for digital art and wallpapers that I designed, built, and ran solo, growing it to 2,200+ creators, 6,000+ artworks, and 15k+ monthly active users before it closed in Aug 2026.",
-      icon: "gallery",
-      featured: true,
-      openSource: false,
-      index: "03",
-      metric: "2.5M+ API requests/month at sub-150ms on ~$38/month of infra",
+      group: "work",
+      stat: "2.5M+ API requests/mo",
       tags: ["Next.js", "PostgreSQL", "Supabase"],
       status: "Closed",
       statusNote: "Operated until Aug 2026",
@@ -718,12 +658,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "Node Abstraction Layer for Composable AI Workflows",
       description:
         "A config-driven orchestration system for building composable AI workflows, where all node types are defined as JSON and rendered by a single universal controller.",
-      icon: "workflow",
-      featured: true,
-      openSource: false,
-      index: "04",
-      metric:
-        "Zero per-node component boilerplate via universal NodeController",
+      group: "work",
       tags: ["ReactFlow", "Zustand", "Runtime registry"],
       video: {
         youtubeId: "Ne_6nRhfvqE",
@@ -795,7 +730,193 @@ export const PORTFOLIO_DATA: PortfolioData = {
           "Runtime-extensible field registry — new field types require no rendering changes",
           "Dynamic handle generation from {{variable}} syntax via regex diff parsing",
         ],
-        links: {},
+        links: {
+          systemDesign: SYSTEM_DESIGN_BOARD,
+        },
+      },
+    },
+    {
+      slug: "solandra-voice",
+      title: "Solandra Voice",
+      type: "Voice Assistant for Business Websites",
+      description:
+        "A voice assistant that answers website visitors in Hindi, Hinglish or English, using only that business's own content, with sources and action buttons on screen. Built onsite in one day on top of Solandra's backend.",
+      group: "hackathon",
+      tags: ["Gemini Live", "Function calling", "Cloud Run"],
+      hackathon: {
+        event: "Google Startup Buildathon",
+        format: "Onsite",
+        date: "Nov 2026",
+        result: "Top 100 → top 20 in Jaipur · reached the Jaipur final",
+      },
+      video: {
+        youtubeId: "LRRVQ5wCzHI",
+        title: "Solandra Voice | Talk with website in your language",
+        duration: "2:59",
+        label: "Watch the demo",
+        poster: {
+          src: "/projects/solandra-voice/demo-video-poster.jpg",
+          alt: "Solandra Voice demo: the Aria voice assistant on a clinic website, with a sources panel",
+          width: 1280,
+          height: 720,
+        },
+      },
+      architecture: `flowchart LR
+    Browser["Browser<br/>mic 16 kHz · playback 24 kHz"]
+    Server["Express server<br/>Cloud Run"]
+    Gemini["Gemini Live<br/>native audio"]
+    Solandra["Solandra API<br/>grounded answers"]
+
+    Browser -->|POST /api/token| Server
+    Server -->|single-use token| Browser
+    Browser <-->|WebSocket audio| Gemini
+    Gemini -->|toolCall lookup_answer| Browser
+    Browser -->|POST /api/lookup| Server
+    Server --> Solandra
+    Server -->|forModel + forScreen| Browser
+`,
+      decisions: [
+        {
+          title: "Single-use tokens instead of an API key in the browser",
+          why: "Audio has to stream straight between the browser and Gemini Live for low latency, but the Gemini API key can't go to the client.",
+          approach:
+            "The server creates a single-use ephemeral token per call with authTokens.create, with the model, system prompt and tool declaration locked inside liveConnectConstraints. The server never handles audio.",
+          outcome:
+            "The key stays on the server, and a visitor can't change the prompt or the tools.",
+        },
+        {
+          title: "Every factual answer goes through a tool call",
+          why: "A voice bot that guesses is worse than none. Answers had to come only from the business's published content.",
+          approach:
+            "Gemini calls lookup_answer, the server asks the Solandra API, and returns two things: forModel, what Aria should say, and forScreen, the source cards and action buttons.",
+          outcome:
+            "If the answer isn't in the business's content, Aria says so instead of guessing.",
+        },
+      ],
+      fullContent: {
+        overview:
+          "Solandra Voice adds a voice assistant, Aria, on top of Solandra. A visitor taps once and asks out loud, and Aria answers in Hindi, Hinglish or English from the business's own content. I built it onsite in one day at the Google Startup Buildathon. It isn't on solandra.io yet.",
+        challenge:
+          "Most support widgets are text-only and English-first. Plenty of visitors in India would rather just ask out loud, in their own language, and still get an answer they can trust.",
+        solution:
+          "The browser streams mic audio straight to Gemini Live and plays the reply with barge-in. For any factual question, Gemini calls a lookup tool that goes through my server to the Solandra API, so the spoken answer and the on-screen sources come from the same grounded result.",
+        tech: [
+          "TypeScript",
+          "React",
+          "Express",
+          "Gemini Live API",
+          "Function calling",
+          "Cloud Run",
+          "Secret Manager",
+          "Solandra API",
+        ],
+        impact: [
+          "Built onsite in one day",
+          "Selected in the top 100 teams in Jaipur, then the top 20 after product evaluation",
+          "Reached the Jaipur final, and got 3 months of Google AI Pro",
+          "Voice answers in Hindi, Hinglish and English, grounded in the business's own content with cited sources",
+          "Three demo businesses: real estate, a clinic and a coaching institute",
+        ],
+        links: {
+          github: "https://github.com/ameghcoder/solandra-voice",
+          post: "https://www.linkedin.com/posts/yrjdeveloper_startupindiabuildathon-google-share-7530221325307510784-U_ox",
+        },
+      },
+    },
+    {
+      slug: "billingrelay",
+      title: "BillingRelay",
+      type: "Billing Layer Between PayPal and Your App",
+      description:
+        "An open-source billing layer between PayPal and your app. It verifies every payment, grants what was bought exactly once, and syncs billing state into your own Postgres. AI drafts the setup and explains failures, but never touches money.",
+      group: "hackathon",
+      tags: ["PostgreSQL", "PayPal API", "MCP"],
+      hackathon: {
+        event: "PayPal AI Hackathon",
+        format: "Online",
+        date: "Nov 2026",
+        result: "Results announced end of Dec 2026",
+      },
+      video: {
+        youtubeId: "h30B6CVJp7w",
+        title: "BillingRelay Project for Paypal Hackathon",
+        duration: "3:36",
+        label: "Watch the demo",
+        poster: {
+          src: "/projects/billing-relay/demo-video-poster.jpg",
+          alt: "BillingRelay demo: the versioned checkout flow for a Pro subscription in the operator dashboard",
+          width: 1280,
+          height: 720,
+        },
+      },
+      architecture: `flowchart LR
+    App["Your app<br/>API / server SDK"]
+    BR["BillingRelay<br/>catalog · quotes · checkout"]
+    PayPal["PayPal"]
+    Ledger["Source Postgres<br/>ledger · outbox"]
+    Worker["Worker"]
+    Dest["Your Postgres<br/>billingrelay schema"]
+
+    App -->|API / SDK| BR
+    PayPal -->|webhooks| BR
+    BR -->|verify payment| PayPal
+    BR --> Ledger
+    Ledger --> Worker
+    Worker -->|one-way sync| Dest
+    Dest -->|who owns what| App
+`,
+      decisions: [
+        {
+          title: "AI drafts the setup, a human approves it, payments never wait on it",
+          why: "AI is useful for turning \"what I sell\" into a catalog and for explaining failures, but a model outage or a bad suggestion must never move money.",
+          approach:
+            "AI drafts catalog config that is schema-validated and saved as a new version. A person approves a version and chooses when it goes live. AI tools run through an MCP adapter with isolated, restricted permissions.",
+          outcome:
+            "Tested against model outages, unauthorized operations and stale approvals. Payment operations keep working when the model is down.",
+        },
+        {
+          title: "Idempotency keys, verified webhooks and a transactional outbox",
+          why: "Payment events arrive twice, workers crash, and sometimes the outcome of a payment is unknown.",
+          approach:
+            "Idempotency keys on quotes and checkouts, every payment verified with PayPal, a transactional outbox, and an append-only credit ledger.",
+          outcome:
+            "Validated atomic credit spending under 50 concurrent requests, and recovery from worker crashes, duplicate events and unknown payment outcomes, using PayPal Sandbox.",
+        },
+        {
+          title: "One-way sync into the merchant's own Postgres",
+          why: "Apps shouldn't need their own webhook handlers just to know who paid for what.",
+          approach:
+            "A worker copies purchases, access and credit balances into a billingrelay schema in the app's database, through a restricted role, with reconciliation and outage recovery.",
+          outcome: "The app reads billing state from its own database.",
+        },
+      ],
+      fullContent: {
+        overview:
+          "BillingRelay sits between PayPal and your app. You describe what you sell, approve the config, take payments through PayPal, and read correct billing state from your own Postgres. I built it for the PayPal AI Hackathon as a sandbox prototype, with no live money. It runs with Docker, and the demo video shows it end to end.",
+        challenge:
+          "Taking a PayPal payment is the easy part. The hard part is everything after it: knowing a payment really happened, granting what was bought exactly once, renewing and cancelling subscriptions, spending credits safely, and getting all of that into your app's database.",
+        solution:
+          "A billing API and server SDK with idempotent quotes and checkouts, verified webhooks, a transactional outbox and an append-only credit ledger, plus a worker that syncs billing state one way into your Postgres. AI drafts the setup and explains failures behind versioned human approvals.",
+        tech: [
+          "TypeScript",
+          "Node.js",
+          "PostgreSQL",
+          "PayPal API",
+          "Docker",
+          "OpenAI",
+          "MCP",
+        ],
+        impact: [
+          "Idempotent payment processing, verified webhooks, transactional outbox and an append-only credit ledger",
+          "Atomic credit spending validated under 50 concurrent requests",
+          "Recovers from worker crashes, duplicate events and unknown payment outcomes",
+          "One-way sync to an independent Postgres, with reconciliation and outage recovery",
+          "AI setup behind schema validation, versioned human approvals and restricted MCP tools",
+        ],
+        links: {
+          github: "https://github.com/ameghcoder/billingrelay",
+          systemDesign: SYSTEM_DESIGN_BOARD,
+        },
       },
     },
     {
@@ -804,9 +925,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "GNOME Extension for Claude Code",
       description:
         "Shows what your Claude Code sessions are doing in the GNOME top bar, so you can work in another window and still know when Claude needs you.",
-      icon: "topbar",
-      featured: false,
-      openSource: true,
+      group: "oss",
       tags: ["GNOME Shell", "GJS", "Claude Code Hooks"],
       status: "Beta",
       statusNote: "v0.2.0",
@@ -858,32 +977,29 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
     },
     {
-      slug: "regify",
-      title: "Regify",
-      type: "Component Registry CLI",
+      slug: "claude-code-starter-kit",
+      title: "Claude Code Starter Kit",
+      type: "Structured Workflow for Claude Code",
       description:
-        "Automated registry generation engine for modern UI libraries, bridging the gap between source and discovery.",
-      icon: "registry",
-      featured: false,
-      openSource: true,
-      tags: ["Node.js", "TypeScript", "ts-morph"],
+        "How I work with Claude Code: discuss first, make a task list, open an issue, then solve it. Every task gets planned, built in small steps, and verified according to its risk.",
+      group: "oss",
+      tags: ["Claude Code", "Skills", "GitHub CLI"],
       fullContent: {
         overview:
-          "A CLI tool for generating component registries compatible with shadcn/ui CLI, automating registry.json creation.",
+          "A small, opinionated setup that turns Claude Code into a careful teammate for solo developers. It comes from a real product built solo with Claude Code over two months: 177 issues, a weekly release cycle and real customers, cut down to the parts that held up.",
         challenge:
-          "Parsed complex React component ASTs to extract metadata and dependency relationships, enabling clean component separation and registry management.",
+          "Without structure, an AI coding agent skips the plan, loses track of tasks, and calls work done before anyone has checked it.",
         solution:
-          "Built a robust parser using ts-morph for deep AST manipulation and custom scaffolding logic for maintainers.",
-        tech: ["Node.js", "TypeScript", "Commander.js", "ts-morph"],
+          "Three skills that load only when needed: project-setup fills in CLAUDE.md once, task-planning keeps a weekly backlog, and github-workflow takes one task from issue to branch to build to verify to report, then stops. I stay in charge of push, merge and close.",
+        tech: ["Claude Code", "Skills", "CLAUDE.md", "GitHub CLI", "git"],
         impact: [
-          "200+ npm downloads",
-          "Used by UI libraries",
-          "95% reduction in manual effort",
+          "Every task goes from discussion to task list to GitHub issue to fix",
+          "Verification scales with risk: tests for small changes, real routes for new API behaviour, an isolated stack for data, auth and payments",
+          "Review-first or Claude-implements working modes",
+          "MIT licensed, works the same on macOS, Linux and Windows",
         ],
         links: {
-          npm: "https://www.npmjs.com/package/regify",
-          live: "https://regify-cli.vercel.app",
-          github: "https://github.com/ameghcoder/regify",
+          github: "https://github.com/ameghcoder/claude-code-starter-kit",
         },
       },
     },
@@ -893,9 +1009,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "Structured Table Language",
       description:
         "Framework-agnostic DSL for building clean, interactive tables with schema-driven architecture.",
-      icon: "table",
-      featured: false,
-      openSource: true,
+      group: "oss",
+      stat: "14k+ npm downloads",
       tags: ["TypeScript", "Node.js", "DSL"],
       video: {
         youtubeId: "VDj2CrNHuTA",
@@ -936,9 +1051,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
       type: "Sanity CMS Plugin",
       description:
         "A Sanity Studio plugin that enables content creators to author complex, flexible tables using Structured Table Language (STL) with live preview support.",
-      icon: "plugin",
-      featured: false,
-      openSource: true,
+      group: "oss",
+      stat: "13k+ npm downloads",
       tags: ["TypeScript", "Sanity Studio", "React"],
       fullContent: {
         overview:
@@ -969,14 +1083,40 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
     },
     {
+      slug: "regify",
+      title: "Regify",
+      type: "Component Registry CLI",
+      description:
+        "Automated registry generation engine for modern UI libraries, bridging the gap between source and discovery.",
+      group: "oss",
+      tags: ["Node.js", "TypeScript", "ts-morph"],
+      fullContent: {
+        overview:
+          "A CLI tool for generating component registries compatible with shadcn/ui CLI, automating registry.json creation.",
+        challenge:
+          "Parsed complex React component ASTs to extract metadata and dependency relationships, enabling clean component separation and registry management.",
+        solution:
+          "Built a robust parser using ts-morph for deep AST manipulation and custom scaffolding logic for maintainers.",
+        tech: ["Node.js", "TypeScript", "Commander.js", "ts-morph"],
+        impact: [
+          "200+ npm downloads",
+          "Used by UI libraries",
+          "95% reduction in manual effort",
+        ],
+        links: {
+          npm: "https://www.npmjs.com/package/regify",
+          live: "https://regify-cli.vercel.app",
+          github: "https://github.com/ameghcoder/regify",
+        },
+      },
+    },
+    {
       slug: "fysk",
       title: "Fysk",
       type: "Smart Component Library",
       description:
         "Intelligent UI kit built on top of shadcn/ui with state-aware components and automated adaptation.",
-      icon: "components",
-      featured: false,
-      openSource: true,
+      group: "oss",
       tags: ["Next.js", "Turborepo", "shadcn/ui"],
       fullContent: {
         overview:
@@ -1007,27 +1147,86 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   experience: [
     {
-      company: "Independent",
-      role: "Full-Stack Engineer · Self-Employed",
-      period: "Jan 2025 — Present",
-      metric:
-        "Built Solandra and ran PixEarn solo. Open source on the side, STL has 14k+ npm downloads",
+      company: "Self-employed",
+      role: "Independent Product Engineer",
+      period: "Jan 2025 – Present",
+      summary:
+        "Building Solandra, a multi-tenant AI support platform. Before that, built and ran PixEarn solo to 2,200+ creators and 2.5M+ API requests a month.",
     },
     {
       company: "Vidharat Marketing",
-      role: "Senior Full-Stack Developer",
-      period: "Mar 2024 — Dec 2024",
-      metric:
-        "150% increase in organic traffic via 95+ SEO scores across 10k+ product catalog",
+      role: "Full-Stack Developer",
+      period: "Mar 2024 – Dec 2024",
+      summary:
+        "Built an e-commerce platform from scratch with PHP and MySQL. 95+ SEO scores and 150% more organic traffic across 10,000+ products.",
     },
     {
       company: "Ashiv Diamonds",
       role: "Full-Stack Developer",
-      period: "Oct 2022 — Apr 2023",
-      metric:
-        "70% reduction in page load time (8s → 2.4s) for 2,000+ product catalog",
+      period: "Oct 2022 – Apr 2023",
+      summary: "Cut page load from 8s to 2.4s across a 2,000+ product catalog.",
     },
   ],
+
+  creative: {
+    films: {
+      event: "Higgsfield Talent Contest",
+      collaborator: { name: "Ankit", url: "https://x.com/devankit_" },
+      videos: [
+        {
+          youtubeId: "_BEUQSdn-X0",
+          title: "HANBADA",
+          kind: "Korean zombie thriller",
+          duration: "7:09",
+          views: "100K+ views",
+          poster: {
+            src: "/projects/creative/hanbada.jpg",
+            alt: "HANBADA poster: a woman behind a rain-streaked window as a zombie presses against the glass",
+            width: 1280,
+            height: 720,
+          },
+        },
+        {
+          youtubeId: "_MlpuYYB27E",
+          title: "PETTO",
+          kind: "Clay-animated short",
+          duration: "6:29",
+          poster: {
+            src: "/projects/creative/petto.jpg",
+            alt: "PETTO poster: a clay-animated boy and his dog on a bench under an umbrella in the rain",
+            width: 1280,
+            height: 720,
+          },
+        },
+        {
+          youtubeId: "0chFsDqrzxA",
+          title: "THE INNOCENT",
+          kind: "AI horror short",
+          duration: "6:57",
+          poster: {
+            src: "/projects/creative/the-innocent.jpg",
+            alt: "THE INNOCENT poster: a boy floating in dark water with his arms spread",
+            width: 1280,
+            height: 720,
+          },
+        },
+      ],
+    },
+    other: [
+      {
+        youtubeId: "OcBuvYZfR_8",
+        title: "Is AI Killing the Internet?",
+        kind: "A simple theory, no claims",
+        duration: "2:52",
+        poster: {
+          src: "/projects/creative/is-ai-killing-the-internet.jpg",
+          alt: "Thumbnail: a smug meme face labelled 2026 turning into a confused one labelled 2030, captioned AI getting dumber",
+          width: 1280,
+          height: 720,
+        },
+      },
+    ],
+  },
 
   socials: [
     {

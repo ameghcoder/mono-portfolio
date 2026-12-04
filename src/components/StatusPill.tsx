@@ -2,9 +2,10 @@ import type { ProjectStatus } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 const DOT: Record<ProjectStatus, string> = {
-  Live: "bg-success animate-[pulse-dot_2.5s_ease-in-out_infinite]",
-  Beta: "bg-warning",
-  Closed: "bg-muted-foreground/60",
+  // Monochrome: brightness carries the state, not hue.
+  Live: "bg-foreground animate-[pulse-dot_2.5s_ease-in-out_infinite]",
+  Beta: "bg-foreground/60",
+  Closed: "bg-muted-foreground/40",
 };
 
 export function StatusPill({

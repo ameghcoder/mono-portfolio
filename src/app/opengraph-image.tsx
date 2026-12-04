@@ -12,8 +12,8 @@ const HIGHLIGHT = "#fafafa"; // zinc-50 — brightest neutral, no separate accen
 const BORDER = "#27272a"; // zinc-800
 
 export default async function OGImage() {
-  // Use the concise bio (not the long headline) so it fits the OG card.
-  const { name, role, bio } = PORTFOLIO_DATA.profile;
+  // Use the one-line tagline (not the long headline) so it fits the OG card.
+  const { name, role, tagline: bio } = PORTFOLIO_DATA.profile;
 
   return new ImageResponse(
     (

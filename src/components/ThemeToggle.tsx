@@ -14,9 +14,7 @@ function getInitialTheme(): Theme {
     : "dark";
 }
 
-/** `label` renders a caption under the icon on phones, so the toggle reads
- * as one more tab in the mobile tab bar. */
-export function ThemeToggle({ label, className }: { label?: string; className?: string }) {
+export function ThemeToggle({ className }: { className?: string }) {
   const [theme, setTheme] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
 
@@ -48,7 +46,7 @@ export function ThemeToggle({ label, className }: { label?: string; className?: 
     >
       {/* Render a stable icon until mounted to avoid hydration mismatch;
           after that the icons swap with a small rotate. */}
-      <span className="flex h-7 items-center justify-center md:h-auto">
+      <span className="flex items-center justify-center">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={mounted && theme === "dark" ? "sun" : "moon"}
@@ -59,16 +57,13 @@ export function ThemeToggle({ label, className }: { label?: string; className?: 
             transition={{ duration: 0.18 }}
           >
             {mounted && theme === "dark" ? (
-              <Sun className="size-[19px] md:size-[15px]" />
+              <Sun className="size-4" />
             ) : (
-              <Moon className="size-[19px] md:size-[15px]" />
+              <Moon className="size-4" />
             )}
           </motion.span>
         </AnimatePresence>
       </span>
-      {label && (
-        <span className="md:hidden font-mono text-[9px] uppercase tracking-wider">{label}</span>
-      )}
     </button>
   );
 }

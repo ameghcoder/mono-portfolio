@@ -2,7 +2,7 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getPostBySlug } from "@/lib/blog";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Globe, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { ArchitectureViewer } from "@/components/ArchitectureViewer";
 import { DecisionRecord } from "@/components/projects/DecisionRecord";
@@ -10,7 +10,8 @@ import { MetricGrid } from "@/components/projects/MetricGrid";
 import { ScreenshotGallery } from "@/components/projects/ScreenshotGallery";
 import { Timeline } from "@/components/projects/Timeline";
 import { VideoEmbed } from "@/components/projects/VideoEmbed";
-import { CornerGlyph } from "@/components/ProjectGlyph";
+import { LinkList } from "@/components/home/Row";
+import { GROUP_SECTION, projectLinks } from "@/lib/project-links";
 import { StatusPill } from "@/components/StatusPill";
 
 export async function generateStaticParams() {
@@ -64,10 +65,10 @@ export default async function ProjectPage({
     ? getPostBySlug(project.relatedArticleSlug)
     : undefined;
 
-  const featured = PORTFOLIO_DATA.projects.filter((p) => p.featured);
-  const currentIndex = featured.findIndex((p) => p.slug === project.slug);
-  const nextProject =
-    currentIndex === -1 ? undefined : featured[(currentIndex + 1) % featured.length];
+  // "Next" walks the projects in homepage order, wrapping at the end.
+  const all = PORTFOLIO_DATA.projects;
+  const nextProject = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
+  const home = GROUP_SECTION[project.group];
 
   const sections = [
     { id: "overview", label: "Overview" },
@@ -83,62 +84,39 @@ export default async function ProjectPage({
   const indexOf = (id: string) =>
     String(sections.findIndex((s) => s.id === id) + 1).padStart(2, "0");
 
-  const links = [
-    fullContent.links.live && { href: fullContent.links.live, label: "Live site", icon: Globe },
-    fullContent.links.github && { href: fullContent.links.github, label: "GitHub", icon: Github },
-    fullContent.links.npm && { href: fullContent.links.npm, label: "npm package", icon: Terminal },
-  ].filter((l) => !!l);
+  const links = projectLinks(project);
 
   return (
-    <div className="max-container py-16 space-y-14">
-      {/* Back link */}
-      <Link
-        href="/#systems"
-        className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors duration-200"
-      >
-        <ArrowLeft size={12} className="transition-transform duration-200 group-hover:-translate-x-1" />
-        Back
-      </Link>
-
+    <div className="max-container pt-14 pb-16 space-y-14">
       {/* Header */}
-      <header className="card isolate overflow-hidden p-6 md:p-8 space-y-5">
-        <div
-          aria-hidden="true"
-          className="dot-grid absolute -z-10 inset-y-0 right-0 w-2/3 [--dot-mask:radial-gradient(ellipse_70%_80%_at_90%_20%,#000_10%,transparent_70%)]"
-        />
-        <CornerGlyph icon={project.icon} size={200} className="-right-10 -bottom-12" standalone />
-
+      <header className="space-y-5">
         <div className="flex items-center gap-3 flex-wrap">
           {project.status && <StatusPill status={project.status} note={project.statusNote} />}
           <span className="label-mono">{project.type}</span>
         </div>
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-          <div className="space-y-3">
-            <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-foreground leading-[1.05]">
-              {project.title}
-            </h1>
-            <p className="text-base text-muted-foreground leading-relaxed max-w-lg">
-              {project.description}
-            </p>
-          </div>
+        <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-foreground leading-[1.05]">
+          {project.title}
+        </h1>
+        <p className="text-base text-muted-foreground leading-relaxed max-w-xl">
+          {project.description}
+        </p>
+        {links.length > 0 && <LinkList links={links} className="gap-x-5 text-sm" />}
 
-          {links.length > 0 && (
-            <div className="flex gap-2 shrink-0">
-              {links.map(({ href, label, icon: Icon }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="p-2.5 rounded-xl border border-border bg-background/60 text-muted-foreground hover:text-foreground hover:border-foreground active:scale-95 transition-[color,border-color,transform] duration-200"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+        {project.hackathon && (
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 rounded-2xl border border-border p-5">
+            {[
+              ["Event", project.hackathon.event],
+              ["Format", project.hackathon.format],
+              ["When", project.hackathon.date],
+              ["Result", project.hackathon.result],
+            ].map(([k, v]) => (
+              <div key={k} className={k === "Result" || k === "Event" ? "col-span-2 sm:col-span-1" : ""}>
+                <dt className="label-mono">{k}</dt>
+                <dd className="mt-1 text-sm text-foreground leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </header>
 
       {project.metrics && project.metrics.length > 0 && <MetricGrid metrics={project.metrics} />}
@@ -167,14 +145,14 @@ export default async function ProjectPage({
             {fullContent.overview}
           </p>
 
-          <div className="grid md:grid-cols-2 gap-3 pt-2">
-            <div className="card p-5 space-y-2">
+          <div className="grid md:grid-cols-2 gap-8 pt-2">
+            <div className="space-y-2">
               <span className="label-mono">Challenge</span>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {fullContent.challenge}
               </p>
             </div>
-            <div className="card p-5 space-y-2">
+            <div className="space-y-2">
               <span className="label-mono">Solution</span>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {fullContent.solution}
@@ -182,15 +160,11 @@ export default async function ProjectPage({
             </div>
           </div>
 
-          <div className="card p-5 space-y-4">
-            <span className="label-mono">Tech Stack</span>
-            <div className="flex flex-wrap gap-2">
-              {fullContent.tech.map((t) => (
-                <span key={t} className="tag">
-                  {t}
-                </span>
-              ))}
-            </div>
+          <div className="space-y-2">
+            <span className="label-mono">Stack</span>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] leading-relaxed text-foreground/80">
+              {fullContent.tech.join(" · ")}
+            </p>
           </div>
         </section>
 
@@ -262,7 +236,7 @@ export default async function ProjectPage({
         {/* Impact */}
         <section id="impact" className="space-y-5 scroll-mt-24">
           <SectionLabel index={indexOf("impact")} label="Impact" />
-          <ul className="card p-5 md:p-6 space-y-3">
+          <ul className="space-y-3">
             {fullContent.impact.map((item) => (
               <li
                 key={item}
@@ -281,7 +255,7 @@ export default async function ProjectPage({
             <SectionLabel index={indexOf("writing")} label="Writing" />
             <Link
               href={`/blog/${relatedArticle.slug}`}
-              className="group card card-interactive block p-5 hover:-translate-y-0.5 transition-[transform,border-color,background-color] duration-200"
+              className="group block rounded-2xl border border-border p-5 transition-colors duration-200 hover:border-foreground/30 hover:bg-card/40"
             >
               <span className="label-mono inline-flex items-center gap-1">
                 Related article
@@ -305,11 +279,11 @@ export default async function ProjectPage({
       {/* Footer nav */}
       <div className="pt-6 border-t border-border flex items-center justify-between gap-4">
         <Link
-          href="/#systems"
+          href={`/#${home.id}`}
           className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors duration-200"
         >
           <ArrowLeft size={12} className="transition-transform duration-200 group-hover:-translate-x-1" />
-          Back to work
+          All {home.label.toLowerCase()}
         </Link>
 
         {nextProject && (
@@ -317,7 +291,7 @@ export default async function ProjectPage({
             href={`/projects/${nextProject.slug}`}
             className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors duration-200"
           >
-            Next — {nextProject.title}
+            Next: {nextProject.title}
             <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         )}

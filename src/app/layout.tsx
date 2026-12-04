@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Dock } from "@/components/Dock";
+import { SiteHeader } from "@/components/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { SITE_URL, AUTHOR } from "@/lib/site";
-import { getAllPostMeta } from "@/lib/blog";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -35,10 +34,10 @@ export const metadata: Metadata = {
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
   keywords: [
-    "Full-Stack Engineer",
+    "Backend Engineer",
+    "Applied AI Engineer",
     "AI Systems",
-    "Backend Engineering",
-    "Product Engineering",
+    "Full-Stack Engineer",
     "RAG",
     "Retrieval-Augmented Generation",
     "Next.js",
@@ -84,8 +83,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [latestPost] = getAllPostMeta();
-
   return (
     <html
       lang="en"
@@ -111,12 +108,8 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
-          <main id="main-content" className="pb-28">
-            {children}
-          </main>
-          <Dock
-            latestPost={latestPost && { slug: latestPost.slug, title: latestPost.title }}
-          />
+          <SiteHeader />
+          <main id="main-content">{children}</main>
         </MotionProvider>
       </body>
     </html>
