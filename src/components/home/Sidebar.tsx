@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { SectionNav } from "./SectionNav";
+import { SectionNav } from "@/components/SectionNav";
 
 function XIcon({ size = 16 }: { size?: number }) {
   return (
@@ -22,7 +22,7 @@ export function Sidebar({ sections }: { sections: { id: string; label: string }[
   const { name, role, tagline, avatar, resumes, now, email } = PORTFOLIO_DATA.profile;
 
   return (
-    <header className="pt-14 pb-16 md:pt-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[42%] lg:flex-col lg:justify-between lg:py-20">
+    <header className="pt-14 pb-16 md:pt-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[42%] lg:flex-col lg:justify-between lg:overflow-y-auto lg:overflow-x-hidden lg:py-20">
       <div>
         <div className="flex items-start justify-between gap-4">
           <Image
@@ -86,7 +86,7 @@ export function Sidebar({ sections }: { sections: { id: string; label: string }[
           </div>
         </div>
 
-        <div className="flex items-center gap-1 -ml-2">
+        <div className="flex items-center gap-1">
           {PORTFOLIO_DATA.socials.map((s) => {
             const Icon = SOCIAL_ICON[s.icon];
             return (

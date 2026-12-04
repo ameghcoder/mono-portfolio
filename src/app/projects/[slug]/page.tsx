@@ -10,9 +10,12 @@ import { MetricGrid } from "@/components/projects/MetricGrid";
 import { ScreenshotGallery } from "@/components/projects/ScreenshotGallery";
 import { Timeline } from "@/components/projects/Timeline";
 import { VideoEmbed } from "@/components/projects/VideoEmbed";
-import { LinkList } from "@/components/home/Row";
+import { LinkList } from "@/components/Row";
 import { GROUP_SECTION, projectLinks } from "@/lib/project-links";
 import { StatusPill } from "@/components/StatusPill";
+import { Section } from "@/components/Section";
+import { SectionNav } from "@/components/SectionNav";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export async function generateStaticParams() {
   return PORTFOLIO_DATA.projects.map((p) => ({ slug: p.slug }));
@@ -42,15 +45,14 @@ export async function generateMetadata({
   };
 }
 
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="section-index">[{index}]</span>
-      <span className="label-mono">{label}</span>
-    </div>
-  );
-}
+const navLink =
+  "group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-200 hover:text-foreground";
 
+const textLink =
+  "group inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground transition-colors duration-200 hover:text-foreground";
+
+// Same split as the homepage: the project's identity and a section nav on the
+// left (sticky on desktop), the case study on the right.
 export default async function ProjectPage({
   params,
 }: {
@@ -80,104 +82,111 @@ export default async function ProjectPage({
     { id: "impact", label: "Impact" },
     ...(relatedArticle ? [{ id: "writing", label: "Writing" }] : []),
   ];
-  // Section numbers follow the sections that actually render — no gaps.
-  const indexOf = (id: string) =>
-    String(sections.findIndex((s) => s.id === id) + 1).padStart(2, "0");
 
   const links = projectLinks(project);
 
-  return (
-    <div className="max-container pt-14 pb-16 space-y-14">
-      {/* Header */}
-      <header className="space-y-5">
-        <div className="flex items-center gap-3 flex-wrap">
-          {project.status && <StatusPill status={project.status} note={project.statusNote} />}
-          <span className="label-mono">{project.type}</span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-foreground leading-[1.05]">
-          {project.title}
-        </h1>
-        <p className="text-base text-muted-foreground leading-relaxed max-w-xl">
-          {project.description}
-        </p>
-        {links.length > 0 && <LinkList links={links} className="gap-x-5 text-sm" />}
+  const pager = (
+    <div className="flex flex-col gap-3">
+      <Link href={`/#${home.id}`} className={navLink}>
+        <ArrowLeft size={12} aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-0.5" />
+        All {home.label.toLowerCase()}
+      </Link>
+      <Link href={`/projects/${nextProject.slug}`} className={navLink}>
+        Next: {nextProject.title}
+        <ArrowRight size={12} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
+      </Link>
+    </div>
+  );
 
-        {project.hackathon && (
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 rounded-2xl border border-border p-5">
-            {[
-              ["Event", project.hackathon.event],
-              ["Format", project.hackathon.format],
-              ["When", project.hackathon.date],
-              ["Result", project.hackathon.result],
-            ].map(([k, v]) => (
-              <div key={k} className={k === "Result" || k === "Event" ? "col-span-2 sm:col-span-1" : ""}>
-                <dt className="label-mono">{k}</dt>
-                <dd className="mt-1 text-sm text-foreground leading-snug">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+  return (
+    <div className="mx-auto min-h-screen max-w-screen-xl px-6 md:px-12 lg:flex lg:justify-between lg:gap-12 lg:px-16">
+      {/* Left column */}
+      <header className="pt-6 pb-14 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[38%] lg:flex-col lg:justify-between lg:overflow-y-auto lg:overflow-x-hidden lg:py-16">
+        <div>
+          <div className="flex items-center justify-between gap-4">
+            <Link href="/" className={navLink}>
+              <ArrowLeft size={12} aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-0.5" />
+              {PORTFOLIO_DATA.profile.name}
+            </Link>
+            <ThemeToggle />
+          </div>
+
+          <div className="mt-12 space-y-4 lg:mt-14">
+            <div className="flex items-center gap-3 flex-wrap">
+              {project.status && <StatusPill status={project.status} note={project.statusNote} />}
+              <span className="label-mono">{project.type}</span>
+            </div>
+            <h1 className="text-4xl font-medium tracking-tight text-foreground leading-[1.05] sm:text-5xl">
+              {project.title}
+            </h1>
+            <p className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+              {project.description}
+            </p>
+            {links.length > 0 && <LinkList links={links} className="gap-x-5" />}
+          </div>
+
+          <div className="mt-12 hidden lg:block">
+            <SectionNav sections={sections} />
+          </div>
+        </div>
+
+        <div className="mt-12 hidden lg:block">{pager}</div>
       </header>
 
-      {project.metrics && project.metrics.length > 0 && <MetricGrid metrics={project.metrics} />}
+      {/* Right column */}
+      <div className="lg:w-[56%] lg:py-16">
+        <Section id="overview" label="Overview" desktopHeading className="mb-16 lg:mb-20">
+          <div className="space-y-8">
+            {project.hackathon && (
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl border border-border p-5">
+                {[
+                  ["Event", project.hackathon.event],
+                  ["Format", `${project.hackathon.format} · ${project.hackathon.date}`],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="label-mono">{k}</dt>
+                    <dd className="mt-1 text-sm leading-snug text-foreground">{v}</dd>
+                  </div>
+                ))}
+                <div className="col-span-2">
+                  <dt className="label-mono">Result</dt>
+                  <dd className="mt-1 text-sm leading-snug text-foreground">{project.hackathon.result}</dd>
+                </div>
+              </dl>
+            )}
 
-      {/* Contextual nav — only sections that exist */}
-      <nav
-        aria-label="Sections"
-        className="sticky top-3 z-30 flex gap-1 p-1.5 overflow-x-auto [scrollbar-width:none] rounded-2xl border border-border bg-background/85 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground"
-      >
-        {sections.map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            className="shrink-0 px-3 py-1.5 rounded-xl hover:text-foreground hover:bg-card transition-colors duration-200"
-          >
-            {s.label}
-          </a>
-        ))}
-      </nav>
+            {project.metrics && project.metrics.length > 0 && <MetricGrid metrics={project.metrics} />}
 
-      <div className="space-y-14">
-        {/* Overview */}
-        <section id="overview" className="space-y-4 scroll-mt-24">
-          <SectionLabel index={indexOf("overview")} label="Overview" />
-          <p className="text-base text-foreground leading-relaxed opacity-80">
-            {fullContent.overview}
-          </p>
+            <p className="text-[15px] leading-relaxed text-foreground/85">{fullContent.overview}</p>
 
-          <div className="grid md:grid-cols-2 gap-8 pt-2">
-            <div className="space-y-2">
-              <span className="label-mono">Challenge</span>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {fullContent.challenge}
-              </p>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div className="space-y-2">
+                <h3 className="label-mono">Challenge</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{fullContent.challenge}</p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="label-mono">Solution</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{fullContent.solution}</p>
+              </div>
             </div>
+
             <div className="space-y-2">
-              <span className="label-mono">Solution</span>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {fullContent.solution}
+              <h3 className="label-mono">Stack</h3>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] leading-relaxed text-foreground/80">
+                {fullContent.tech.join(" · ")}
               </p>
             </div>
           </div>
+        </Section>
 
-          <div className="space-y-2">
-            <span className="label-mono">Stack</span>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] leading-relaxed text-foreground/80">
-              {fullContent.tech.join(" · ")}
-            </p>
-          </div>
-        </section>
-
-        {/* Demo */}
         {project.video && (
-          <section id="demo" className="space-y-4 scroll-mt-24">
-            <SectionLabel index={indexOf("demo")} label="Demo" />
-            <VideoEmbed video={project.video} className="rounded-2xl" />
+          <Section id="demo" label="Demo" desktopHeading className="mb-16 lg:mb-20">
+            <VideoEmbed video={project.video} className="rounded-2xl" sizes="(min-width: 1024px) 680px, 100vw" />
             <a
               href={`https://youtu.be/${project.video.youtubeId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 px-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors duration-200"
+              className={`${textLink} mt-4`}
             >
               Watch on YouTube
               <ArrowUpRight
@@ -186,115 +195,77 @@ export default async function ProjectPage({
                 className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
-          </section>
+          </Section>
         )}
 
-        {/* Screens */}
         {project.screenshots && project.screenshots.length > 0 && (
-          <section id="screens" className="space-y-4 scroll-mt-24">
-            <SectionLabel index={indexOf("screens")} label="Screens" />
+          <Section id="screens" label="Screens" desktopHeading className="mb-16 lg:mb-20">
             <ScreenshotGallery shots={project.screenshots} />
-          </section>
+          </Section>
         )}
 
-        {/* Architecture */}
         {project.architecture && (
-          <section id="architecture" className="space-y-4 scroll-mt-24">
-            <SectionLabel index={indexOf("architecture")} label="Architecture" />
+          <Section id="architecture" label="Architecture" desktopHeading className="mb-16 lg:mb-20">
             <ArchitectureViewer
               source={project.architecture}
-              title={`${project.slug} — architecture.mmd`}
+              title={`${project.slug}: architecture.mmd`}
               caption={
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
                   Click to zoom · drag to pan
                 </span>
               }
             />
-          </section>
+          </Section>
         )}
 
-        {/* Decisions */}
         {project.decisions && project.decisions.length > 0 && (
-          <section id="decisions" className="space-y-4 scroll-mt-24">
-            <SectionLabel index={indexOf("decisions")} label="Decisions" />
+          <Section id="decisions" label="Decisions" desktopHeading className="mb-16 lg:mb-20">
             <div className="space-y-2">
               {project.decisions.map((d) => (
                 <DecisionRecord key={d.title} decision={d} />
               ))}
             </div>
-          </section>
+          </Section>
         )}
 
-        {/* Timeline */}
         {project.timeline && project.timeline.length > 0 && (
-          <section id="timeline" className="space-y-4 scroll-mt-24">
-            <SectionLabel index={indexOf("timeline")} label="Timeline" />
+          <Section id="timeline" label="Timeline" desktopHeading className="mb-16 lg:mb-20">
             <Timeline items={project.timeline} />
-          </section>
+          </Section>
         )}
 
-        {/* Impact */}
-        <section id="impact" className="space-y-5 scroll-mt-24">
-          <SectionLabel index={indexOf("impact")} label="Impact" />
+        <Section id="impact" label="Impact" desktopHeading className="mb-16 lg:mb-20">
           <ul className="space-y-3">
             {fullContent.impact.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 text-sm text-foreground leading-relaxed"
-              >
-                <span className="text-highlight shrink-0 font-mono mt-0.5">→</span>
+              <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-foreground">
+                <span aria-hidden="true" className="mt-px shrink-0 font-mono text-muted-foreground">→</span>
                 {item}
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
 
-        {/* Related writing */}
         {relatedArticle && (
-          <section id="writing" className="space-y-4 scroll-mt-24">
-            <SectionLabel index={indexOf("writing")} label="Writing" />
+          <Section id="writing" label="Writing" desktopHeading className="mb-16 lg:mb-20">
             <Link
               href={`/blog/${relatedArticle.slug}`}
               className="group block rounded-2xl border border-border p-5 transition-colors duration-200 hover:border-foreground/30 hover:bg-card/40"
             >
-              <span className="label-mono inline-flex items-center gap-1">
-                Related article
-                <ArrowUpRight
-                  size={11}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </span>
-              <h3 className="text-base font-medium text-foreground mt-2 group-hover:text-highlight transition-colors duration-200">
+              <span className="label-mono">Related article</span>
+              <h3 className="mt-2 font-medium text-foreground">
                 {relatedArticle.title}
+                <ArrowUpRight
+                  size={14}
+                  aria-hidden="true"
+                  className="ml-1 inline-block align-[-1px] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-1">
-                {relatedArticle.summary}
-              </p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{relatedArticle.summary}</p>
             </Link>
-          </section>
+          </Section>
         )}
-      </div>
 
-      {/* Footer nav */}
-      <div className="pt-6 border-t border-border flex items-center justify-between gap-4">
-        <Link
-          href={`/#${home.id}`}
-          className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors duration-200"
-        >
-          <ArrowLeft size={12} className="transition-transform duration-200 group-hover:-translate-x-1" />
-          All {home.label.toLowerCase()}
-        </Link>
-
-        {nextProject && (
-          <Link
-            href={`/projects/${nextProject.slug}`}
-            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors duration-200"
-          >
-            Next: {nextProject.title}
-            <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
-        )}
+        <div className="border-t border-border pt-8 pb-16 lg:hidden">{pager}</div>
       </div>
     </div>
   );

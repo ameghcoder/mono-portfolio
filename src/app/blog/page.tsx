@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SITE_URL, personSchema } from "@/lib/site";
 
 const DESCRIPTION =
-  "Notes on AI engineering, backend practice, databases, and system design — lessons from building and scaling production systems.";
+  "What I learned building and breaking production systems: RAG, backends, and Postgres.";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -54,26 +54,20 @@ export default function BlogPage() {
   };
 
   return (
-    <div className="wide-container pt-12 md:pt-16 pb-16 space-y-12">
+    <div className="wide-container pt-14 md:pt-20 pb-16 space-y-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="space-y-4">
-        <span className="label-mono">Notes &amp; Learnings</span>
-        <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground">
-          Writing
-        </h1>
-        <p className="text-base text-muted-foreground leading-relaxed max-w-xl">
-          Field notes from building and scaling production systems — AI
-          engineering, backend practice, database internals, and system design,
-          written to be the reference I wish I&apos;d had.
-        </p>
+      <header className="max-w-[720px] space-y-3">
+        <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground">Writing</h1>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">{DESCRIPTION}</p>
       </header>
 
-      <BlogIndex posts={posts} counts={counts} />
-
-      <Footer />
+      <div className="max-w-[720px]">
+        <BlogIndex posts={posts} counts={counts} />
+        <Footer />
+      </div>
     </div>
   );
 }

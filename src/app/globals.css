@@ -177,14 +177,10 @@
 
 @layer utilities {
 
-  /* Layout — 720px reading measure, centred */
-  .max-container {
-    @apply max-w-[720px] mx-auto px-6 lg:px-0;
-  }
-
-  /* Slightly wider measure for index/listing pages */
+  /* Blog pages and their header: a 720px article plus the TOC column, so
+     the header's left edge lines up with the text below it. */
   .wide-container {
-    @apply max-w-[860px] mx-auto px-6 lg:px-0;
+    @apply max-w-[968px] mx-auto px-6 lg:px-0;
   }
 
   /* Monospace label — section markers, metadata */

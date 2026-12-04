@@ -5,8 +5,8 @@ import { getAllPostMeta, formatDate } from "@/lib/blog";
 import { getContributions } from "@/lib/github";
 import { projectLinks } from "@/lib/project-links";
 import { Sidebar } from "@/components/home/Sidebar";
-import { Section } from "@/components/home/Section";
-import { Row, RowList } from "@/components/home/Row";
+import { Section } from "@/components/Section";
+import { Row, RowList } from "@/components/Row";
 import { Creative } from "@/components/home/Creative";
 import { ContributionGraph } from "@/components/ContributionGraph";
 import { Footer } from "@/components/Footer";
@@ -150,11 +150,11 @@ export default async function Home() {
 
         <Section id="contact" label="Contact">
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground">
-            Open to backend and applied AI roles. Email is the fastest way to reach me:{" "}
+            Open to backend and applied AI roles. Email me at{" "}
             <a href={`mailto:${profile.email}`} className={inlineLink}>
               {profile.email}
-            </a>
-            . Or{" "}
+            </a>{" "}
+            or{" "}
             <a href={profile.calendarUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
               book a call
             </a>

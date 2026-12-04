@@ -123,26 +123,16 @@ export default async function PostPage({
   };
 
   return (
-    <div className="wide-container pt-12 md:pt-16 pb-16">
+    <div className="wide-container pt-14 md:pt-20 pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Link
-        href="/blog"
-        className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors duration-200"
-      >
-        <ArrowLeft
-          size={12}
-          className="transition-transform duration-200 group-hover:-translate-x-1"
-        />
-        All writing
-      </Link>
 
       {/* Header */}
-      <header className="mt-8 space-y-5">
+      <header className="max-w-[720px] space-y-5">
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-highlight">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-foreground">
             {post.category}
           </span>
           <span className="text-border-dim" aria-hidden="true">
@@ -171,13 +161,9 @@ export default async function PostPage({
         </p>
 
         {post.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 pt-1">
-            {post.tags.map((tag) => (
-              <span key={tag} className="tag">
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground/80">
+            {post.tags.join(" · ")}
+          </p>
         )}
 
         <div className="pt-3">
@@ -187,14 +173,20 @@ export default async function PostPage({
 
       {
         coverImageUrl &&
-        <div className="w-full my-4">
-          <img src={coverImageUrl} alt={post.coverImageCaption ?? `An cover image of ${post.title}`} />
+        <div className="mt-10 max-w-[720px] overflow-hidden rounded-2xl border border-border">
+          <img
+            src={post.coverImage}
+            alt={post.coverImageCaption ?? `Cover image for ${post.title}`}
+            width={post.coverImageW}
+            height={post.coverImageH}
+            className="block h-auto w-full"
+          />
         </div>
       }
 
       {/* Series banner */}
       {series && (
-        <div className="mt-8 max-w-180 border border-border rounded-2xl bg-card p-5">
+        <div className="mt-8 max-w-[720px] border border-border rounded-2xl p-5">
           <div className="flex items-center gap-2 label-mono mb-3">
             <Layers size={12} />
             {series.name} · Part {series.index} of {series.total}
@@ -212,7 +204,7 @@ export default async function PostPage({
                   ) : (
                     <Link
                       href={`/blog/${s.slug}`}
-                      className="text-muted-foreground hover:text-highlight transition-colors duration-200"
+                      className="text-muted-foreground hover:text-foreground transition-colors duration-200"
                     >
                       {s.title}
                     </Link>
@@ -241,12 +233,12 @@ export default async function PostPage({
           {series.prev ? (
             <Link
               href={`/blog/${series.prev.slug}`}
-              className="group border border-border rounded-2xl p-4 hover:border-highlight transition-colors duration-200"
+              className="group border border-border rounded-2xl p-4 hover:border-foreground/30 hover:bg-card/40 transition-colors duration-200"
             >
               <span className="label-mono flex items-center gap-1.5">
                 <ArrowLeft size={11} /> Previous
               </span>
-              <span className="block mt-2 text-sm text-foreground group-hover:text-highlight transition-colors">
+              <span className="block mt-2 text-sm text-foreground transition-colors">
                 {series.prev.title}
               </span>
             </Link>
@@ -256,12 +248,12 @@ export default async function PostPage({
           {series.next && (
             <Link
               href={`/blog/${series.next.slug}`}
-              className="group border border-border rounded-2xl p-4 hover:border-highlight transition-colors duration-200 sm:text-right"
+              className="group border border-border rounded-2xl p-4 hover:border-foreground/30 hover:bg-card/40 transition-colors duration-200 sm:text-right"
             >
               <span className="label-mono flex items-center gap-1.5 sm:justify-end">
                 Next <ArrowRight size={11} />
               </span>
-              <span className="block mt-2 text-sm text-foreground group-hover:text-highlight transition-colors">
+              <span className="block mt-2 text-sm text-foreground transition-colors">
                 {series.next.title}
               </span>
             </Link>
@@ -269,7 +261,7 @@ export default async function PostPage({
         </div>
       )}
 
-      <div className="mt-16">
+      <div className="mt-16 max-w-[720px]">
         <Footer />
       </div>
     </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CATEGORIES, type Category, type PostMeta } from "@/lib/blog-types";
-import { PostCard } from "./PostCard";
+import { useState } from "react";
+import { CATEGORIES, formatDate, type Category, type PostMeta } from "@/lib/blog-types";
+import { Row, RowList } from "@/components/Row";
+import { cn } from "@/lib/utils";
 
 type Filter = "All" | Category;
 
@@ -14,81 +15,62 @@ export function BlogIndex({
   counts: Record<Category, number>;
 }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const [activeTag, setActiveTag] = useState<string | null>(null);
 
-  // Only surface category tabs that actually have posts.
+  // Only show category tabs that actually have posts.
   const tabs: { label: Filter; count: number }[] = [
     { label: "All", count: posts.length },
-    ...CATEGORIES.filter((c) => counts[c] > 0).map((c) => ({
-      label: c as Filter,
-      count: counts[c],
-    })),
+    ...CATEGORIES.filter((c) => counts[c] > 0).map((c) => ({ label: c as Filter, count: counts[c] })),
   ];
 
-  const visible = useMemo(() => {
-    return posts.filter((p) => {
-      const matchesCategory = filter === "All" || p.category === filter;
-      const matchesTag = !activeTag || p.tags.includes(activeTag);
-      return matchesCategory && matchesTag;
-    });
-  }, [posts, filter, activeTag]);
+  const visible = filter === "All" ? posts : posts.filter((p) => p.category === filter);
 
   return (
-    <div className="space-y-8">
-      {/* Category tabs */}
-      <div
-        className="flex items-center gap-5 flex-wrap border-b border-border pb-3"
-        role="tablist"
-        aria-label="Filter posts by category"
-      >
-        {tabs.map(({ label, count }) => {
-          const isActive = filter === label;
-          return (
-            <button
-              key={label}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setFilter(label)}
-              className={[
-                "font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 pb-1 -mb-[calc(0.75rem+1px)] border-b",
-                isActive
-                  ? "text-highlight border-highlight"
-                  : "text-muted-foreground hover:text-foreground border-transparent",
-              ].join(" ")}
-            >
-              {label}
-              <span className="ml-1.5 opacity-50">{count}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Active tag filter chip */}
-      {activeTag && (
-        <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
-          <span>Filtered by tag:</span>
-          <button
-            type="button"
-            onClick={() => setActiveTag(null)}
-            className="tag hover:border-highlight hover:text-foreground"
-          >
-            {activeTag} ✕
-          </button>
+    <div className="space-y-12">
+      {tabs.length > 2 && (
+        <div className="flex flex-wrap items-center gap-5" role="tablist" aria-label="Filter posts by category">
+          {tabs.map(({ label, count }) => {
+            const isActive = filter === label;
+            return (
+              <button
+                key={label}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setFilter(label)}
+                className={cn(
+                  "font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-200",
+                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {label}
+                <span className="ml-1.5 opacity-50">{count}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {/* Post list */}
       {visible.length === 0 ? (
-        <p className="text-sm text-muted-foreground py-12 text-center">
-          No posts here yet — check back soon.
-        </p>
+        <p className="text-sm text-muted-foreground">Nothing here yet.</p>
       ) : (
-        <div className="space-y-px border border-border bg-border rounded-2xl overflow-hidden">
+        <RowList>
           {visible.map((post) => (
-            <PostCard key={post.slug} post={post} />
+            <Row
+              key={post.slug}
+              meta={
+                <>
+                  <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                  <span className="block mt-1 normal-case tracking-normal">{post.readingTimeMinutes} min read</span>
+                </>
+              }
+              title={post.title}
+              href={`/blog/${post.slug}`}
+              tags={[post.category, ...post.tags.slice(0, 3)]}
+            >
+              <p>{post.summary}</p>
+            </Row>
           ))}
-        </div>
+        </RowList>
       )}
     </div>
   );
