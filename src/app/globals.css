@@ -224,15 +224,6 @@
     transition: border-color 0.2s, background-color 0.2s;
   }
 
-  /* Scrolls, but without a visible bar (used by the sticky side columns,
-     which only scroll on short screens). */
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
   /* Project status pill — Live / Beta / Closed */
   .status-pill {
     display: inline-flex;

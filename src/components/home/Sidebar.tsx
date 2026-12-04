@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { StickyColumn } from "@/components/StickyColumn";
 import { ViewSectionNav, ViewTabs, type View } from "./Views";
 
 function XIcon({ size = 16 }: { size?: number }) {
@@ -22,7 +23,7 @@ export function Sidebar({ sections }: { sections: Record<View, { id: string; lab
   const { name, role, tagline, avatar, resumes, now, email } = PORTFOLIO_DATA.profile;
 
   return (
-    <header className="pt-14 pb-16 md:pt-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[42%] lg:flex-col lg:justify-between no-scrollbar lg:overflow-y-auto lg:overflow-x-hidden lg:py-16">
+    <StickyColumn className="pt-14 pb-16 md:pt-20 lg:sticky lg:flex lg:min-h-dvh lg:w-[42%] lg:shrink-0 lg:self-start lg:flex-col lg:justify-between lg:py-16">
       <div>
         <div className="flex items-start justify-between gap-4">
           <Image
@@ -116,6 +117,6 @@ export function Sidebar({ sections }: { sections: Record<View, { id: string; lab
           <ThemeToggle className="hidden lg:inline-flex" />
         </div>
       </div>
-    </header>
+    </StickyColumn>
   );
 }

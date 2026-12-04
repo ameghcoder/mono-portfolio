@@ -15,6 +15,7 @@ import { GROUP_SECTION, projectLinks } from "@/lib/project-links";
 import { StatusPill } from "@/components/StatusPill";
 import { Section } from "@/components/Section";
 import { SectionNav } from "@/components/SectionNav";
+import { StickyColumn } from "@/components/StickyColumn";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export async function generateStaticParams() {
@@ -101,7 +102,7 @@ export default async function ProjectPage({
   return (
     <div className="mx-auto min-h-screen max-w-screen-xl px-6 md:px-12 lg:flex lg:justify-between lg:gap-12 lg:px-16">
       {/* Left column */}
-      <header className="pt-6 pb-14 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[38%] lg:flex-col lg:justify-between lg:overflow-y-auto lg:overflow-x-hidden lg:py-16">
+      <StickyColumn className="pt-6 pb-14 lg:sticky lg:flex lg:min-h-dvh lg:w-[38%] lg:shrink-0 lg:self-start lg:flex-col lg:justify-between lg:py-16">
         <div>
           <div className="flex items-center justify-between gap-4">
             <Link href="/" className={navLink}>
@@ -131,7 +132,7 @@ export default async function ProjectPage({
         </div>
 
         <div className="mt-12 hidden lg:block">{pager}</div>
-      </header>
+      </StickyColumn>
 
       {/* Right column */}
       <div className="lg:w-[56%] lg:py-16">
