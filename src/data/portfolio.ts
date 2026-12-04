@@ -168,7 +168,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   profile: {
     name: "Yashraj Yadav",
     role: "Backend & Applied AI Engineer",
-    tagline: "I build backends and AI systems that keep working in production.",
+    tagline: "I build backends and AI systems that hold up in production.",
     headline:
       "Backend and applied AI engineer with 4+ years of shipping production software. I build with TypeScript, Node.js, PostgreSQL and RAG. Solandra is live, PixEarn reached 2.5M+ API requests a month, and STL has 14k+ npm downloads.",
     email: "mintuser65@gmail.com",
@@ -184,9 +184,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
   },
 
   about: [
-    "I'm a backend and applied AI engineer from Rajasthan, India, with 4+ years of shipping production software. I like the parts that break at scale: retrieval, queues, billing, and Postgres at millions of rows.",
-    "Right now I'm building Solandra, an AI support tool that answers from a business's own docs. Before that I ran PixEarn solo up to 2,200+ creators and 2.5M+ API requests a month. I still work full-stack when the job needs it.",
-    "Outside of code, I make AI short films with my brother.",
+    "Backend and applied AI engineer from India, shipping production software for 4+ years. I like the parts that break at scale: retrieval, queues, billing, and Postgres with millions of rows.",
+    "Right now I'm building Solandra. Before that I ran PixEarn solo, up to 2.5M+ API requests a month. And yes, I also make AI short films with my brother.",
   ],
 
   stack: [
@@ -207,7 +206,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "Solandra",
       type: "AI Customer Support & Knowledge Intelligence",
       description:
-        "An AI customer support platform that answers website visitors from a business's own site and docs, shows the source pages behind each answer, and turns the questions it couldn't answer into a review list for the team.",
+        "AI support that answers your visitors from your own site and docs, shows the sources, and turns the questions it couldn't answer into a list for your team.",
       group: "work",
       tags: ["Qdrant", "PostgreSQL", "Hybrid retrieval", "Next.js"],
       status: "Live",
@@ -294,7 +293,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "CreatorJot",
       type: "AI Content Automation Platform",
       description:
-        "An AI content automation platform that turned YouTube transcripts into structured, platform-ready content through a multi-LLM pipeline (GPT, Claude, Gemini) running on background job queues.",
+        "Turned YouTube transcripts into ready-to-post content, using GPT, Claude and Gemini on background job queues.",
       group: "work",
       stat: "~85% fewer tokens per LLM call",
       tags: ["pg-boss", "Multi-LLM", "Next.js 15"],
@@ -397,7 +396,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
           tradeoff:
             "Adds a scoring/selection pass and more pipeline complexity than a single call.",
           outcome:
-            "In production — structural prompt constraints eliminated JSON collapse and timestamp fabrication.",
+            "In production, structural prompt constraints eliminated JSON collapse and timestamp fabrication.",
         },
         {
           title:
@@ -422,7 +421,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         overview:
           "Designed and built an AI content automation platform that turned YouTube video transcripts into structured content for multiple publishing channels: hooks, summaries, and key moments tailored to each platform. A multi-LLM pipeline orchestrated GPT, Claude, and Gemini through background job queues across a 5-node Railway deployment. CreatorJot is now closed.",
         challenge:
-          "LLMs collapsed JSON structure, fabricated timestamps, and missed extraction targets when processing long-form transcripts — requiring a principled approach to prompt engineering and output validation.",
+          "LLMs collapsed JSON structure, fabricated timestamps, and missed extraction targets when processing long-form transcripts, requiring a principled approach to prompt engineering and output validation.",
         solution:
           "Designed a custom 'Transcript Checkpoints' algorithm that partitions transcripts into discrete segments, each scored 1–10 by the model for relevance, automatically selecting the highest-signal angle. Paired with a pg-boss distributed job pipeline enforcing forbidden phrases, verbatim evidence usage, and platform-specific formatting constraints.",
         tech: [
@@ -458,7 +457,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "PixEarn",
       type: "Creator Marketplace",
       description:
-        "A creator marketplace for digital art and wallpapers that I designed, built, and ran solo, growing it to 2,200+ creators, 6,000+ artworks, and 15k+ monthly active users before it closed in Aug 2026.",
+        "A marketplace for digital art and wallpapers that I built and ran solo. It grew to 2,200+ creators and 15k+ monthly users before closing in Aug 2026.",
       group: "work",
       stat: "2.5M+ API requests/mo",
       tags: ["Next.js", "PostgreSQL", "Supabase"],
@@ -657,7 +656,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "FlowForge",
       type: "Node Abstraction Layer for Composable AI Workflows",
       description:
-        "A config-driven orchestration system for building composable AI workflows, where all node types are defined as JSON and rendered by a single universal controller.",
+        "An AI workflow builder where every node type is just JSON, rendered by one universal controller. No React component per node.",
       group: "work",
       tags: ["ReactFlow", "Zustand", "Runtime registry"],
       video: {
@@ -727,7 +726,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         tech: ["JavaScript", "React", "ReactFlow", "Zustand", "Tailwind CSS"],
         impact: [
           "Zero per-node component boilerplate via universal NodeController",
-          "Runtime-extensible field registry — new field types require no rendering changes",
+          "Runtime-extensible field registry: new field types require no rendering changes",
           "Dynamic handle generation from {{variable}} syntax via regex diff parsing",
         ],
         links: {
@@ -740,7 +739,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "Solandra Voice",
       type: "Voice Assistant for Business Websites",
       description:
-        "A voice assistant that answers website visitors in Hindi, Hinglish or English, using only that business's own content, with sources and action buttons on screen. Built onsite in one day on top of Solandra's backend.",
+        "Talk to a website in Hindi, Hinglish or English. It answers only from the business's own content and shows the sources. Built onsite in one day, on Solandra's backend.",
       group: "hackathon",
       tags: ["Gemini Live", "Function calling", "Cloud Run"],
       hackathon: {
@@ -828,7 +827,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "BillingRelay",
       type: "Billing Layer Between PayPal and Your App",
       description:
-        "An open-source billing layer between PayPal and your app. It verifies every payment, grants what was bought exactly once, and syncs billing state into your own Postgres. AI drafts the setup and explains failures, but never touches money.",
+        "Open-source billing between PayPal and your app. It verifies every payment, grants it exactly once, and syncs it into your Postgres. AI drafts the setup but never touches money.",
       group: "hackathon",
       tags: ["PostgreSQL", "PayPal API", "MCP"],
       hackathon: {
@@ -915,7 +914,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         ],
         links: {
           github: "https://github.com/ameghcoder/billingrelay",
-          systemDesign: SYSTEM_DESIGN_BOARD,
         },
       },
     },
@@ -924,7 +922,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "AgentBar",
       type: "GNOME Extension for Claude Code",
       description:
-        "Shows what your Claude Code sessions are doing in the GNOME top bar, so you can work in another window and still know when Claude needs you.",
+        "Shows what every Claude Code session is doing in the GNOME top bar, so you know when Claude needs you.",
       group: "oss",
       tags: ["GNOME Shell", "GJS", "Claude Code Hooks"],
       status: "Beta",
@@ -973,6 +971,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         ],
         links: {
           github: "https://github.com/ameghcoder/agent-bar",
+          systemDesign: SYSTEM_DESIGN_BOARD,
         },
       },
     },
@@ -981,7 +980,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "Claude Code Starter Kit",
       type: "Structured Workflow for Claude Code",
       description:
-        "How I work with Claude Code: discuss first, make a task list, open an issue, then solve it. Every task gets planned, built in small steps, and verified according to its risk.",
+        "How I work with Claude Code: discuss, make a task list, open an issue, then solve it. Checks scale with the risk.",
       group: "oss",
       tags: ["Claude Code", "Skills", "GitHub CLI"],
       fullContent: {
@@ -1008,7 +1007,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "STL",
       type: "Structured Table Language",
       description:
-        "Framework-agnostic DSL for building clean, interactive tables with schema-driven architecture.",
+        "Write complex tables as plain text. STL parses them to JSON you can render anywhere.",
       group: "oss",
       stat: "14k+ npm downloads",
       tags: ["TypeScript", "Node.js", "DSL"],
@@ -1050,7 +1049,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "Sanity CMS Table Plugin",
       type: "Sanity CMS Plugin",
       description:
-        "A Sanity Studio plugin that enables content creators to author complex, flexible tables using Structured Table Language (STL) with live preview support.",
+        "Write STL tables inside Sanity Studio, with a live preview. Merged cells and multi-level headers included.",
       group: "oss",
       stat: "13k+ npm downloads",
       tags: ["TypeScript", "Sanity Studio", "React"],
@@ -1087,7 +1086,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "Regify",
       type: "Component Registry CLI",
       description:
-        "Automated registry generation engine for modern UI libraries, bridging the gap between source and discovery.",
+        "A CLI that generates shadcn-compatible component registries, so you don't write registry.json by hand.",
       group: "oss",
       tags: ["Node.js", "TypeScript", "ts-morph"],
       fullContent: {
@@ -1115,7 +1114,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: "Fysk",
       type: "Smart Component Library",
       description:
-        "Intelligent UI kit built on top of shadcn/ui with state-aware components and automated adaptation.",
+        "A UI kit on top of shadcn/ui with state-aware components.",
       group: "oss",
       tags: ["Next.js", "Turborepo", "shadcn/ui"],
       fullContent: {
@@ -1151,20 +1150,20 @@ export const PORTFOLIO_DATA: PortfolioData = {
       role: "Independent Product Engineer",
       period: "Jan 2025 – Present",
       summary:
-        "Building Solandra, a multi-tenant AI support platform. Before that, built and ran PixEarn solo to 2,200+ creators and 2.5M+ API requests a month.",
+        "Building Solandra. Before that, built and ran PixEarn solo.",
     },
     {
       company: "Vidharat Marketing",
       role: "Full-Stack Developer",
       period: "Mar 2024 – Dec 2024",
       summary:
-        "Built an e-commerce platform from scratch with PHP and MySQL. 95+ SEO scores and 150% more organic traffic across 10,000+ products.",
+        "Built an e-commerce platform from scratch in PHP and MySQL. 150% more organic traffic across 10k+ products.",
     },
     {
       company: "Ashiv Diamonds",
       role: "Full-Stack Developer",
       period: "Oct 2022 – Apr 2023",
-      summary: "Cut page load from 8s to 2.4s across a 2,000+ product catalog.",
+      summary: "Cut page load from 8s to 2.4s on a 2,000+ product catalog.",
     },
   ],
 
