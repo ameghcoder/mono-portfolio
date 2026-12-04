@@ -33,7 +33,7 @@ const SECTIONS = {
 
 // Every section after the first in a column gets a divider line above it.
 const divided =
-  "mb-0 border-t border-border py-12 first:border-t-0 first:pt-0 lg:py-14";
+  "mb-0 lg:mb-0 border-t border-border py-12 first:border-t-0 first:pt-0 lg:py-14";
 
 function projectMeta(p: Project) {
   if (p.hackathon) return `${p.hackathon.date} · ${p.hackathon.format}`;
