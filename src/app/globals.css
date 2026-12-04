@@ -138,7 +138,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-body), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -149,7 +149,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     letter-spacing: -0.021em;
     font-weight: 500;
     text-wrap: balance;
@@ -222,6 +222,15 @@
     border-radius: var(--radius-card);
     background-color: transparent;
     transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  /* Scrolls, but without a visible bar (used by the sticky side columns,
+     which only scroll on short screens). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   /* Project status pill — Live / Beta / Closed */

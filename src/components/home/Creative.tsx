@@ -46,68 +46,75 @@ function Film({ video }: { video: CreativeVideo }) {
   );
 }
 
-export function Creative() {
-  const { films, other } = PORTFOLIO_DATA.creative;
+export function Films() {
+  const { films } = PORTFOLIO_DATA.creative;
 
   return (
-    <div className="space-y-12">
-      <div className="space-y-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Three AI short films I made with my brother{" "}
-          <a
-            href={films.collaborator.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline decoration-border underline-offset-4 transition-colors duration-200 hover:decoration-foreground"
-          >
-            {films.collaborator.name}
-          </a>{" "}
-          for the {films.event}.
-        </p>
-        <ul className="grid gap-6 sm:grid-cols-3 sm:gap-4">
-          {films.videos.map((v) => (
-            <Film key={v.youtubeId} video={v} />
-          ))}
-        </ul>
-      </div>
+    <div className="space-y-6">
+      <p className="text-[15px] leading-relaxed text-muted-foreground">
+        AI short films I made with my brother{" "}
+        <a
+          href={films.collaborator.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground underline decoration-border underline-offset-4 transition-colors duration-200 hover:decoration-foreground"
+        >
+          {films.collaborator.name}
+        </a>{" "}
+        for the {films.event}.
+      </p>
+      <ul className="grid gap-6 sm:grid-cols-3 sm:gap-4">
+        {films.videos.map((v) => (
+          <Film key={v.youtubeId} video={v} />
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-      {other.length > 0 && (
-        <ul className="space-y-4">
-          {other.map((v) => (
-            <li key={v.youtubeId}>
-              <a
-                href={watchUrl(v.youtubeId)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4"
-              >
-                <span className="relative block aspect-video w-28 shrink-0 overflow-hidden rounded-lg border border-border bg-card">
-                  <Image
-                    src={v.poster.src}
-                    alt={v.poster.alt}
-                    fill
-                    sizes="112px"
-                    className="object-cover transition-[filter] duration-500 md:grayscale group-hover:grayscale-0"
+export function Videos() {
+  const { other } = PORTFOLIO_DATA.creative;
+
+  return (
+    <div className="space-y-6">
+      <p className="text-[15px] leading-relaxed text-muted-foreground">
+        Videos I edit for fun, in different styles.
+      </p>
+      <ul className="space-y-4">
+        {other.map((v) => (
+          <li key={v.youtubeId}>
+            <a
+              href={watchUrl(v.youtubeId)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4"
+            >
+              <span className="relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg border border-border bg-card">
+                <Image
+                  src={v.poster.src}
+                  alt={v.poster.alt}
+                  fill
+                  sizes="128px"
+                  className="object-cover transition-[filter] duration-500 md:grayscale group-hover:grayscale-0"
+                />
+              </span>
+              <span className="space-y-1">
+                <span className="flex items-center gap-1 text-sm font-medium text-foreground">
+                  {v.title}
+                  <ArrowUpRight
+                    size={13}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </span>
-                <span className="space-y-1">
-                  <span className="flex items-center gap-1 text-sm font-medium text-foreground">
-                    {v.title}
-                    <ArrowUpRight
-                      size={13}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
-                    {v.kind} · {v.duration}
-                  </span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+                  {v.kind} · {v.duration}
                 </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

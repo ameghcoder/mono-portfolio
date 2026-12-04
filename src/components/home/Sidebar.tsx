@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { SectionNav } from "@/components/SectionNav";
+import { ViewSectionNav, ViewTabs, type View } from "./Views";
 
 function XIcon({ size = 16 }: { size?: number }) {
   return (
@@ -18,11 +18,11 @@ const SOCIAL_ICON = { github: Github, linkedin: Linkedin, twitter: XIcon } as co
  * Left column: who I am, where to go, and how to reach me. Sticky on desktop
  * so it stays in view while the right column scrolls.
  */
-export function Sidebar({ sections }: { sections: { id: string; label: string }[] }) {
+export function Sidebar({ sections }: { sections: Record<View, { id: string; label: string }[]> }) {
   const { name, role, tagline, avatar, resumes, now, email } = PORTFOLIO_DATA.profile;
 
   return (
-    <header className="pt-14 pb-16 md:pt-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[42%] lg:flex-col lg:justify-between lg:overflow-y-auto lg:overflow-x-hidden lg:py-20">
+    <header className="pt-14 pb-16 md:pt-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[42%] lg:flex-col lg:justify-between no-scrollbar lg:overflow-y-auto lg:overflow-x-hidden lg:py-16">
       <div>
         <div className="flex items-start justify-between gap-4">
           <Image
@@ -33,7 +33,10 @@ export function Sidebar({ sections }: { sections: { id: string; label: string }[
             priority
             className="size-16 rounded-2xl border border-border object-cover"
           />
-          <ThemeToggle className="lg:hidden" />
+          <div className="flex items-center gap-1 lg:hidden">
+            <ViewTabs />
+            <ThemeToggle />
+          </div>
         </div>
 
         <h1 className="mt-6 text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
@@ -60,12 +63,12 @@ export function Sidebar({ sections }: { sections: { id: string; label: string }[
           />
         </a>
 
-        <div className="mt-12 hidden lg:block">
-          <SectionNav sections={sections} />
+        <div className="mt-10 hidden lg:block">
+          <ViewSectionNav sections={sections} />
         </div>
       </div>
 
-      <div className="mt-10 space-y-6 lg:mt-0">
+      <div className="mt-10 space-y-5 lg:pt-8">
         <div className="space-y-2.5">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             Resume

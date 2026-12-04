@@ -1,19 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { SITE_URL, AUTHOR } from "@/lib/site";
 
-const bricolage = Bricolage_Grotesque({
+// One family for headings and body (Geist), plus its mono for labels and
+// code: built for developer interfaces, plain and easy to read.
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-heading",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-sans",
 });
 
 const geistMono = Geist_Mono({
@@ -88,7 +85,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${jakarta.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${geist.variable} ${geistMono.variable} scroll-smooth`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
