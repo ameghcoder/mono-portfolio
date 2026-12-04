@@ -19,6 +19,9 @@ export function ThemeToggle({ className }: { className?: string }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // The theme is stamped on <html> before paint, but the server can't know
+    // it, so read it once after hydration to avoid a mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(getInitialTheme());
     setMounted(true);
   }, []);
