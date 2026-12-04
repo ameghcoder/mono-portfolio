@@ -1,6 +1,6 @@
 ---
 title: "I Had the Index. My Query Was Still Timing Out."
-summary: "A Postgres RPC with the right index still threw 57014 statement timeouts at 5.5M calls a month. The index was fine, but the way I wrote the query wasn't."
+summary: "A Postgres RPC with the right index still threw 57014 statement timeouts on a 5.5M-row table. The index was fine, but the way I wrote the query wasn't."
 category: "Database"
 coverImage: "/blogs/i-had-the-index-my-postgresql-query-was-still-slow-why.webp"
 coverImageW: 1983
@@ -18,7 +18,7 @@ Then one day, `log_impression`, the RPC that logs every image impression on PixE
 
 Every scroll, open, or search click calls this RPC. It checks whether the impression is a duplicate, inserts it, and updates a counter. Depending on the device, it handles batches of 5 to 35.
 
-At the time, this RPC was getting around 5.5 million calls a month.
+At the time, PixEarn was serving 2.5M+ API requests a month.
 
 When I checked `pg_stat_statements`, the average was around 200 to 300ms. But some calls were taking more than 7 seconds.
 
@@ -91,7 +91,7 @@ Most of the time, there was no recent duplicate. So it checked the whole history
 
 With a hundred rows, that wasn't a big problem.
 
-But the table had grown to around 5.9 million rows. Popular images had a long history of impressions, and the RPC was handling around 5.5 million calls a month.
+But the table had grown to around 5.5 million rows. Popular images had a long history of impressions, and the RPC was running on almost every scroll.
 
 The index was there. But the way I wrote the condition didn't let Postgres use `created_at` to limit that work.
 
@@ -141,7 +141,7 @@ So `DISTINCT` didn't fix anything. I left it in, but it wasn't part of what solv
 
 The table was still receiving live writes while I worked on the fix.
 
-At around 5.5 million RPC calls a month, I couldn't ignore what would happen while building the indexes.
+With 5.5 million rows and live traffic on every scroll, I couldn't ignore what would happen while building the indexes.
 
 A plain `CREATE INDEX` would block writes for the whole build. On a small table, I might not notice it much. But on this table, it could cause another outage.
 

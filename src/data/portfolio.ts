@@ -606,7 +606,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         },
         {
           date: "Aug 2026",
-          title: "Statement timeouts on a 5.9M-row table",
+          title: "Statement timeouts on a 5.5M-row table",
           detail:
             "log_impression started throwing Postgres 57014 timeouts even though the table had the right index. Fixed the predicate, built indexes with CREATE INDEX CONCURRENTLY, and capped a retry loop that kept requeuing failed batches.",
           source: "https://x.com/yrjdev/status/2085918068753236302",
@@ -671,7 +671,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         },
         {
           title: "Sargable predicate + CREATE INDEX CONCURRENTLY on a hot table",
-          why: "log_impression threw 57014 statement timeouts at 5.5M calls a month on a ~5.9M-row table that already had a matching index.",
+          why: "log_impression threw 57014 statement timeouts on a ~5.5M-row table that already had a matching index.",
           approach:
             "Rewrote the predicate so created_at stayed bare and usable as an index bound, built indexes with CREATE INDEX CONCURRENTLY by hand (the migration tool wraps everything in a transaction) and mirrored them with an IF NOT EXISTS migration, then capped the client retry loop at 40 ids per flush and 3 retries.",
           tradeoff:
